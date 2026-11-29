@@ -34,7 +34,7 @@ raw / jsDelivr 缓存约 5 分钟：刚发布新版本时，工具检查更新�
 | RLCD 桌面信息屏 | `rlcd-screen` | 1.2.0 | 桌面屏 | 978.7 KB | 八页面桌面信息屏：时钟 / 温湿度 / 天气 / 额度 / 日历，接入真实接口数据 |
 | DOOM 全反射屏掌机 | `doom-rlcd` | 1.0.0 | 游戏 | 2.36 MB | 经典 DOOM 移植到全反射屏掌机，网页手柄操控、24fps 运行 |
 | 4.2 寸黑白墨水屏 · 大脸猫的图书馆（电子书阅读器） | `ereader42` | 0.7.0 | 墨水屏 | 1.93 MB | ESP32-S3 电子书阅读器：TXT/EPUB 书库、4 档字号、横竖屏两套 UI、网页传书与虚拟遥控、BLE 手柄翻页、在线书库（OPDS） |
-| 惠明鑫 M3 · CrossPoint 电子书阅读器 | `crosspoint-m3` | 2.0.0 | 墨水屏 | 3.81 MB | **⚠️ 早期测试版，仅适用于惠明鑫 M3**（ESP32-S3 / 16MB Flash / 768×552 黑白屏 / UC8279）；**刷机前务必先用工具里的「固件备份」备份原厂整片 Flash**，本版本不提供官方回退包。CrossPoint 2.0.0 移植：TXT/EPUB/CBZ 阅读（EPUB 支持 CSS 排版、书签、脚注）、中文界面 + 方正仿宋字库、云书城、网页传书（开放热点 `CrossPoint-Reader`）、文件浏览、BLE 翻页器、OPDS/KOReader/WebDAV 同步 |
+| 惠明鑫 M3 · CrossPoint 电子书阅读器 | `crosspoint-m3` | 2.0.1 | 墨水屏 | 3.81 MB | **⚠️ 早期测试版，仅适用于惠明鑫 M3**（ESP32-S3 / 16MB Flash / 768×552 黑白屏 / UC8279）；**刷机前务必先用工具里的「固件备份」备份原厂整片 Flash**，本版本不提供官方回退包。CrossPoint 2.0.0 移植：TXT/EPUB/CBZ 阅读（EPUB 支持 CSS 排版、书签、脚注）、中文界面 + 方正仿宋字库、云书城、网页传书（开放热点 `CrossPoint-Reader`）、文件浏览、BLE 翻页器、OPDS/KOReader/WebDAV 同步 |
 | 4.2 寸墨水屏 · 驱动芯片探测 | `epd-probe42` | 1.0.1 | 墨水屏 | 143.4 KB | 驱动芯片探测工具：一次跑 SSD1683 / SSD1619A / UC8176 / IL0398 四个候选，每页印着自己名字 + 测 BUSY 时序，结果页留在屏上；画面正确是铁证、时长是旁证 |
 
 > 上表与 `firmware.json` 保持一致，最新状态以索引为准（共 9 个固件、16 个版本，合计约 19.0 MB）。
@@ -120,6 +120,8 @@ ESP32Flasher-OTA/
       "chip": "esp32s3",
       "desc": "八页面 · 真实接口数据",
       "latest": "1.2.0",
+      "cover": "img/rlcd-screen/cover.png",
+      "shots": ["img/rlcd-screen/shot-1.png", "img/rlcd-screen/shot-2.png"],
       "versions": [
         {
           "version": "1.2.0",
@@ -151,6 +153,8 @@ ESP32Flasher-OTA/
 | `firmwares[].id/name/tag/chip/desc` | ✓ | 展示用；`chip` 用于刷写前提示（不匹配只警告不阻拦） |
 | `firmwares[].latest` | ✓ | 冗余字段，必须等于 `versions[0].version`（validate.py 强制） |
 | `firmwares[].versions[]` | ✓ | 按版本号**从新到旧**排列，工具取 `versions[0]` 为最新 |
+| `firmwares[].cover` | | 列表封面，**仓库内相对路径**（如 `img/<id>/cover.png`）；缺省时工具显示图标 |
+| `firmwares[].shots` | | 详情截图列表，同样是仓库内相对路径；**可整项缺省** |
 | `versions[].version` | ✓ | 形如 `x.y.z`，同一 id 下唯一且单调递增（CI 强制） |
 | `versions[].url` | ✓ | **仓库内相对路径**（不是绝对 URL），镜像切换时无需改索引 |
 | `versions[].size` | ✓ | 整包 `.fwpack` 文件字节数（不是包内某个 bin） |
@@ -163,6 +167,30 @@ ESP32Flasher-OTA/
 
 > `flash` / `files` 与包内 manifest 由 `scripts/validate.py` 交叉校验，必须完全一致——工具详情面板直接展示这两项，不需要先下载包。
 > 索引里**不重复**维护版本之外的内容；包内清单是唯一事实来源，索引只是它的镜像。
+
+---
+
+## 商店配图（`cover` / `shots`）
+
+`cover` / `shots` 是**可选**字段：没有它们，工具照常列出与刷写固件，只是显示图标而不是截图；老索引不必改。
+
+| 位置 | 建议尺寸 | 说明 |
+| --- | --- | --- |
+| 封面 `cover` | **240×320**（竖版 3:4，PNG/JPEG 均可） | 列表里按 30×40 显示，详情页顶部 42×56；3:4 以外会被拉伸，所以别用横图 |
+| 截图 `shots` | **设备真实分辨率**（本项目 e39p1 = 552×768） | 详情页按 92×128 缩略显示，点开看原图；≤ 5 张最舒服，文件建议 < 200 KB/张 |
+
+图片和 `.fwpack` 一样进 git 仓库（放在 `img/<id>/`），客户端**按需下载并缓存**到 `%LOCALAPPDATA%\ESP32Flasher\store\img\`，所以首屏不会因为图片变慢：
+
+```powershell
+# 发布新版本时顺带设置/更新配图（两个参数都可省略，省略即保留索引里的原值）
+.\scripts\publish.ps1 -Pack 'C:\build\crosspoint-m3-v2.0.1.fwpack' `
+    -Changelog "修复启动失败" `
+    -Cover  img/crosspoint-m3/cover.png `
+    -Shots  img/crosspoint-m3/shot-1.png,img/crosspoint-m3/shot-2.png,img/crosspoint-m3/shot-3.png
+```
+
+> 图片路径必须**已经提交**到仓库（相对仓库根目录），脚本只负责把字段写进 `firmware.json`；
+> 客户端取图走 `mirrors` 里的镜像前缀，索引 `generatedAt` 会作为缓存参数，所以换图请走一次发布（会刷新 `generatedAt`）。
 
 ---
 
