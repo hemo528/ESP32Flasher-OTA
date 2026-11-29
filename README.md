@@ -120,8 +120,6 @@ ESP32Flasher-OTA/
       "chip": "esp32s3",
       "desc": "八页面 · 真实接口数据",
       "latest": "1.2.0",
-      "cover": "img/rlcd-screen/cover.png",
-      "shots": ["img/rlcd-screen/shot-1.png", "img/rlcd-screen/shot-2.png"],
       "versions": [
         {
           "version": "1.2.0",
@@ -153,8 +151,6 @@ ESP32Flasher-OTA/
 | `firmwares[].id/name/tag/chip/desc` | ✓ | 展示用；`chip` 用于刷写前提示（不匹配只警告不阻拦） |
 | `firmwares[].latest` | ✓ | 冗余字段，必须等于 `versions[0].version`（validate.py 强制） |
 | `firmwares[].versions[]` | ✓ | 按版本号**从新到旧**排列，工具取 `versions[0]` 为最新 |
-| `firmwares[].cover` | | 列表封面，**仓库内相对路径**（如 `img/<id>/cover.png`）；缺省时工具显示图标 |
-| `firmwares[].shots` | | 详情截图列表，同样是仓库内相对路径；**可整项缺省** |
 | `versions[].version` | ✓ | 形如 `x.y.z`，同一 id 下唯一且单调递增（CI 强制） |
 | `versions[].url` | ✓ | **仓库内相对路径**（不是绝对 URL），镜像切换时无需改索引 |
 | `versions[].size` | ✓ | 整包 `.fwpack` 文件字节数（不是包内某个 bin） |
@@ -167,30 +163,6 @@ ESP32Flasher-OTA/
 
 > `flash` / `files` 与包内 manifest 由 `scripts/validate.py` 交叉校验，必须完全一致——工具详情面板直接展示这两项，不需要先下载包。
 > 索引里**不重复**维护版本之外的内容；包内清单是唯一事实来源，索引只是它的镜像。
-
----
-
-## 商店配图（`cover` / `shots`）
-
-`cover` / `shots` 是**可选**字段：没有它们，工具照常列出与刷写固件，只是显示图标而不是截图；老索引不必改。
-
-| 位置 | 建议尺寸 | 说明 |
-| --- | --- | --- |
-| 封面 `cover` | **240×320**（竖版 3:4，PNG/JPEG 均可） | 列表里按 30×40 显示，详情页顶部 42×56；3:4 以外会被拉伸，所以别用横图 |
-| 截图 `shots` | **设备真实分辨率**（本项目 e39p1 = 552×768） | 详情页按 92×128 缩略显示，点开看原图；≤ 5 张最舒服，文件建议 < 200 KB/张 |
-
-图片和 `.fwpack` 一样进 git 仓库（放在 `img/<id>/`），客户端**按需下载并缓存**到 `%LOCALAPPDATA%\ESP32Flasher\store\img\`，所以首屏不会因为图片变慢：
-
-```powershell
-# 发布新版本时顺带设置/更新配图（两个参数都可省略，省略即保留索引里的原值）
-.\scripts\publish.ps1 -Pack 'C:\build\crosspoint-m3-v2.0.1.fwpack' `
-    -Changelog "修复启动失败" `
-    -Cover  img/crosspoint-m3/cover.png `
-    -Shots  img/crosspoint-m3/shot-1.png,img/crosspoint-m3/shot-2.png,img/crosspoint-m3/shot-3.png
-```
-
-> 图片路径必须**已经提交**到仓库（相对仓库根目录），脚本只负责把字段写进 `firmware.json`；
-> 客户端取图走 `mirrors` 里的镜像前缀，索引 `generatedAt` 会作为缓存参数，所以换图请走一次发布（会刷新 `generatedAt`）。
 
 ---
 
