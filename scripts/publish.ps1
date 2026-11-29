@@ -31,6 +31,12 @@
 .PARAMETER Force
     允许覆盖同版本（内容不同时覆盖文件；索引里同版本条目会被替换）。
 
+.PARAMETER Cover
+    列表页封面图，仓库内的相对路径（如 img/crosspoint-m3/cover.png）。留空则保留原值。
+
+.PARAMETER Shots
+    详情页截图，仓库内相对路径数组。留空则保留原值。
+
 .EXAMPLE
     .\scripts\publish.ps1 -Pack 'C:\build\rlcd-screen-v1.3.0.fwpack' -Changelog "1. 新增大模型额度页"
 
@@ -46,6 +52,10 @@ param(
 
     [ValidateRange(1, 100)]
     [int]$KeepVersions = 3,
+
+    [string]$Cover = '',
+
+    [string[]]$Shots = @(),
 
     [switch]$DryRun,
 
@@ -426,6 +436,20 @@ foreach ($plan in $plans) {
         $entry.versions = $sorted
         $entry.latest = "$($sorted[0].version)"
         Write-Info "索引更新固件：$id → 最新 v$($entry.latest)"
+    }
+
+    # 商店配图（可选）：封面 + 截图。索引里的相对路径，客户端按需下载。
+    # 发布新版本时只更新这两个字段，不动 size/sha256/flash/files 这些由脚本算出来的值。
+    if (-not [string]::IsNullOrWhiteSpace($Cover)) {
+        if ($entry.PSObject.Properties['cover']) { $entry.cover = $Cover }
+        else { $entry | Add-Member -NotePropertyName cover -NotePropertyValue $Cover }
+        Write-Info "封面：$Cover"
+    }
+    if (@($Shots).Count -gt 0) {
+        $shotArr = @($Shots | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
+        if ($entry.PSObject.Properties['shots']) { $entry.shots = @($shotArr) }
+        else { $entry | Add-Member -NotePropertyName shots -NotePropertyValue @($shotArr) }
+        Write-Info ("截图：" + (@($shotArr) -join ', '))
     }
 
     # 裁剪超出 -KeepVersions 的旧版本

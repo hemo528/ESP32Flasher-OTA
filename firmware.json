@@ -1,6 +1,6 @@
 {
     "schema":  "fwstore/1",
-    "generatedAt":  "2026-11-29T09:50:16Z",
+    "generatedAt":  "2026-11-29T10:39:27Z",
     "homepage":  "https://github.com/hemo528/ESP32Flasher-OTA",
     "mirrors":  [
                     "https://raw.githubusercontent.com/hemo528/ESP32Flasher-OTA/main/",
@@ -610,9 +610,43 @@
                           "name":  "惠明鑫 M3 · CrossPoint 电子书阅读器",
                           "tag":  "墨水屏",
                           "chip":  "esp32s3",
-                          "desc":  "CrossPoint 2.0.0 移植版电子书阅读器（TXT/EPUB、CBZ、多语言界面、云书城、网页传书）。早期测试版本，仅适用于惠明鑫 M3。",
-                          "latest":  "2.0.0",
+                          "desc":  "CrossPoint 2.0.0 的惠明鑫 M3 移植版（早期测试）：GBK/UTF-8 中文阅读 + 仿宋/SD 字库、云书城、手机推送、USB 侧载。仅供惠明鑫 M3（ESP32-S3 / 16MB / UC8279）",
+                          "latest":  "2.0.1",
                           "versions":  [
+                                           {
+                                               "version":  "2.0.1",
+                                               "url":  "firmware/crosspoint-m3/crosspoint-m3-v2.0.1.fwpack",
+                                               "size":  3995425,
+                                               "sha256":  "34e8cd8206a47c2959467544dae19f1afaa573a1ec745e17850f8a58565903b1",
+                                               "builtAt":  "2026-11-29T10:36:32Z",
+                                               "changelog":  "⚠️ 早期测试版，仅适用于「惠明鑫 M3」（ESP32-S3 / 16MB Flash / 768×552 黑白墨水屏 / UC8279）⚠️\r\n① 刷机前请务必用本工具的「固件备份」先把原厂整片 Flash 备份下来！本版不提供官方回退包，没有备份将无法恢复原厂系统。\r\n② 这是社区移植版（CrossPoint 2.0.0），与厂商无关，出问题只能靠自己手里的备份恢复。\r\n③ 上一版 v2.0.0 刷完无法启动（发布前做路径脱敏时改坏了镜像校验和），本版已修复，并在本机实测可以正常开机。\r\n\r\n本版更新：\r\n· 修复启动失败：改为编译期路径脱敏（-ffile-prefix-map），镜像本体不再被事后改写；实测刷入后 Device: e39p1 → 首页 → 打开书籍翻页正常。\r\n· 商店页新增列表封面与详情截图，都是真机截屏。\r\n· 功能与已知问题同 v2.0.0：TXT/EPUB/CBZ 阅读、中文界面 + 方正仿宋字库、云书城、网页传书、OPDS/KOReader/WebDAV 同步；无 PSRAM，14/18 号 SD 字体在内存紧张时会被跳过；电池百分比未用万用表校准；休眠只验证了定时唤醒。",
+                                               "minFlasher":  "1.2.0",
+                                               "flash":  {
+                                                             "mode":  "dio",
+                                                             "freq":  "80m",
+                                                             "size":  "16MB"
+                                                         },
+                                               "files":  [
+                                                             {
+                                                                 "offset":  "0x000000",
+                                                                 "path":  "bootloader.bin",
+                                                                 "size":  18720,
+                                                                 "role":  "bootloader"
+                                                             },
+                                                             {
+                                                                 "offset":  "0x008000",
+                                                                 "path":  "partitions.bin",
+                                                                 "size":  3072,
+                                                                 "role":  "partition"
+                                                             },
+                                                             {
+                                                                 "offset":  "0x010000",
+                                                                 "path":  "firmware.bin",
+                                                                 "size":  5781264,
+                                                                 "role":  "app"
+                                                             }
+                                                         ]
+                                           },
                                            {
                                                "version":  "2.0.0",
                                                "url":  "firmware/crosspoint-m3/crosspoint-m3-v2.0.0.fwpack",
@@ -647,7 +681,13 @@
                                                              }
                                                          ]
                                            }
-                                       ]
+                                       ],
+                          "cover":  "img/crosspoint-m3/cover.png",
+                          "shots":  [
+                                        "img/crosspoint-m3/shot-1.png",
+                                        "img/crosspoint-m3/shot-2.png",
+                                        "img/crosspoint-m3/shot-3.png"
+                                    ]
                       }
                   ],
     "tool":  {
