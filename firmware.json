@@ -1,6 +1,6 @@
 {
     "schema": "fwstore/1",
-    "generatedAt": "2026-11-29T10:43:33Z",
+    "generatedAt": "2026-11-29T10:48:02Z",
     "homepage": "https://github.com/hemo528/ESP32Flasher-OTA",
     "mirrors": [
         "https://raw.githubusercontent.com/hemo528/ESP32Flasher-OTA/main/",
@@ -657,8 +657,16 @@
         }
     ],
     "tool": {
-        "latest": "1.4.1",
+        "latest": "1.4.2",
         "versions": [
+            {
+                "version": "1.4.2",
+                "url": "tool/FirmwareFlasher-1.4.2.exe",
+                "size": 21451717,
+                "sha256": "4a86bf869415c6df7934282301cae71ed02980800dc34d073e8a6cb7eb2eebbb",
+                "builtAt": "2026-11-29T10:48:02Z",
+                "changelog": "修复商店截图：1.4.1 里详情页的三张截图都退化成封面（后端只认 shot，前端传 shots）；同时保留 1.4.1 的封面/大图浏览。"
+            },
             {
                 "version": "1.4.1",
                 "url": "tool/FirmwareFlasher-1.4.1.exe",
@@ -666,14 +674,6 @@
                 "sha256": "e24f77666cd0aa03112dae08b26d694b50940067582fa5bfffa235e9a71b46c1",
                 "builtAt": "2026-11-29T10:43:33Z",
                 "changelog": "商店固件列表显示封面与详情截图；固件详情页可点开截图看大图；下载器按需缓存图片，首屏速度不变。"
-            },
-            {
-                "version": "1.4.0",
-                "url": "tool/FirmwareFlasher-1.4.0.exe",
-                "size": 21436831,
-                "sha256": "8ac5e5e3a4f4fb3dca0bbb00e82790d3e520ce052213bdf9ccc7a454e2972e48",
-                "builtAt": "2026-11-13T08:48:18Z",
-                "changelog": "新增：固件备份/恢复（整片 Flash → .fwbackup 单文件，可原样写回，含分区表/NVS；恢复前校验芯片/容量/SHA-256；真机 16MB 备份→恢复→整片 SHA 比对一致）"
             }
         ]
     }
