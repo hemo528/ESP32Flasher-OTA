@@ -1,6 +1,6 @@
 {
     "schema":  "fwstore/1",
-    "generatedAt":  "2026-12-03T03:04:18Z",
+    "generatedAt":  "2026-12-03T04:54:10Z",
     "homepage":  "https://github.com/hemo528/ESP32Flasher-OTA",
     "mirrors":  [
                     "https://raw.githubusercontent.com/hemo528/ESP32Flasher-OTA/main/",
@@ -655,8 +655,42 @@
                           "tag":  "墨水屏",
                           "chip":  "esp32s3",
                           "desc":  "CrossPoint 2.0.0 移植版 · 全新 MaoDie 界面",
-                          "latest":  "2.0.0",
+                          "latest":  "2.0.1",
                           "versions":  [
+                                           {
+                                               "version":  "2.0.1",
+                                               "url":  "firmware/crosspoint-e39p1/crosspoint-e39p1-v2.0.1.fwpack",
+                                               "size":  4977184,
+                                               "sha256":  "2fa4984b75ec0d842c31e209c153c1ae110994889acac70ed10b23bffc22cdfa",
+                                               "builtAt":  "2026-12-03T04:53:47Z",
+                                               "changelog":  "1. 阅读控制台：进入时清一次屏，之后移动光标改走快刷，不再每按一下整屏闪；\n2. 控制台菜单标签按格子宽度自动选字号，长选项（如「自动翻页（页/分钟）」）不再被截断；\n3. 控制台底栏改为「返回 / 选择 / 上 / 下」，与实际按键一致；\n4. 书库、阅读档案、章节目录三页同样改为快刷；\n5. 修复云书城：下载的书此前会因内存碎片打不开并退回首页，现在静默重启后直接打开。\n\n⚠️ 仅适用于 e39p1（ESP32-S3 / 16MB Flash / 768×552 黑白墨水屏 / UC8279）⚠️\n包体较大（约 4.8 MB），刷写约需 2–4 分钟。刷机前请务必先用本工具的「固件备份」把原厂整片 Flash 备份下来。",
+                                               "minFlasher":  "1.2.0",
+                                               "flash":  {
+                                                             "mode":  "dio",
+                                                             "freq":  "80m",
+                                                             "size":  "16MB"
+                                                         },
+                                               "files":  [
+                                                             {
+                                                                 "offset":  "0x000000",
+                                                                 "path":  "bootloader.bin",
+                                                                 "size":  18720,
+                                                                 "role":  "bootloader"
+                                                             },
+                                                             {
+                                                                 "offset":  "0x008000",
+                                                                 "path":  "partitions.bin",
+                                                                 "size":  3072,
+                                                                 "role":  "partition"
+                                                             },
+                                                             {
+                                                                 "offset":  "0x010000",
+                                                                 "path":  "firmware.bin",
+                                                                 "size":  7956944,
+                                                                 "role":  "app"
+                                                             }
+                                                         ]
+                                           },
                                            {
                                                "version":  "2.0.0",
                                                "url":  "firmware/crosspoint-e39p1/crosspoint-e39p1-v2.0.0.fwpack",
