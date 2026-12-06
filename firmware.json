@@ -1,6 +1,6 @@
 {
     "schema":  "fwstore/1",
-    "generatedAt":  "2026-12-03T04:54:10Z",
+    "generatedAt":  "2026-12-06T02:53:50Z",
     "homepage":  "https://github.com/hemo528/ESP32Flasher-OTA",
     "mirrors":  [
                     "https://raw.githubusercontent.com/hemo528/ESP32Flasher-OTA/main/",
@@ -651,12 +651,46 @@
                       },
                       {
                           "id":  "crosspoint-e39p1",
-                          "name":  "e39p1 · CrossPoint 电子书阅读器（MaoDie 界面）",
+                          "name":  "e39p1 · CrossPoint 电子书阅读器（HaJiMi 界面）",
                           "tag":  "墨水屏",
                           "chip":  "esp32s3",
-                          "desc":  "CrossPoint 2.0.0 移植版 · 全新 MaoDie 界面",
-                          "latest":  "2.0.1",
+                          "desc":  "CrossPoint 2.0.2 移植版 · HaJiMi OS 界面",
+                          "latest":  "2.0.2",
                           "versions":  [
+                                           {
+                                               "version":  "2.0.2",
+                                               "url":  "firmware/crosspoint-e39p1/crosspoint-e39p1-v2.0.2.fwpack",
+                                               "size":  5047249,
+                                               "sha256":  "4960e71f5619c86d073cb92b3a6d80383a63371522eec0cc5c32af965fb90c5f",
+                                               "builtAt":  "2026-12-06T02:52:52Z",
+                                               "changelog":  "1. 全机改名 HaJiMi OS，界面统一：首页、设置、书库、阅读档案、阅读控制台、章节目录共用一套页头、页脚和侧键，左右键在每一页都能用。\r\n2. 首页入口改成 4+3 两行，图标和文字按图纸重排；「阅读档案」不再和「插件」撞图标。\r\n3. 插件默认开启，首页不再有「插件」格子，改到「设置 → 网络连接 → 插件」打开；没有插件时提示放到 SD:/plugins/。\r\n4. 新增「应用」：卡上 SD:/apps 里的 .lua 脚本会直接列出来运行。固件内置 Lua 5.4，脚本用 ui.text / ui.box / frame(key) 画界面，返回键退出。\r\n5. 示例脚本随仓库提供（docs/script-apps/）：计算器支持括号与小数，数独有三档难度、笔记、冲突描边和唯一解校验，拷到 SD:/apps/ 就能用。\r\n6. 设置页的开关项改成复选框，翻页走快刷，不再整屏闪。\r\n\r\n⚠️ 仅适用于 e39p1（ESP32-S3 / 16MB Flash / 768×552 黑白墨水屏 / UC8279）⚠️\r\n包体较大（约 4.9 MB），刷写约需 2–4 分钟。刷机前请务必先用本工具的「固件备份」把原厂整片 Flash 备份下来。",
+                                               "minFlasher":  "1.2.0",
+                                               "flash":  {
+                                                             "mode":  "dio",
+                                                             "freq":  "80m",
+                                                             "size":  "16MB"
+                                                         },
+                                               "files":  [
+                                                             {
+                                                                 "offset":  "0x000000",
+                                                                 "path":  "bootloader.bin",
+                                                                 "size":  18720,
+                                                                 "role":  "bootloader"
+                                                             },
+                                                             {
+                                                                 "offset":  "0x008000",
+                                                                 "path":  "partitions.bin",
+                                                                 "size":  3072,
+                                                                 "role":  "partition"
+                                                             },
+                                                             {
+                                                                 "offset":  "0x010000",
+                                                                 "path":  "firmware.bin",
+                                                                 "size":  8059328,
+                                                                 "role":  "app"
+                                                             }
+                                                         ]
+                                           },
                                            {
                                                "version":  "2.0.1",
                                                "url":  "firmware/crosspoint-e39p1/crosspoint-e39p1-v2.0.1.fwpack",
