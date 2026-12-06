@@ -1,6 +1,6 @@
 {
     "schema":  "fwstore/1",
-    "generatedAt":  "2026-12-06T02:53:50Z",
+    "generatedAt":  "2026-12-06T04:41:25Z",
     "homepage":  "https://github.com/hemo528/ESP32Flasher-OTA",
     "mirrors":  [
                     "https://raw.githubusercontent.com/hemo528/ESP32Flasher-OTA/main/",
@@ -654,9 +654,43 @@
                           "name":  "e39p1 · CrossPoint 电子书阅读器（HaJiMi 界面）",
                           "tag":  "墨水屏",
                           "chip":  "esp32s3",
-                          "desc":  "CrossPoint 2.0.2 移植版 · HaJiMi OS 界面",
-                          "latest":  "2.0.2",
+                          "desc":  "CrossPoint 2.0.3 移植版 · HaJiMi OS 界面",
+                          "latest":  "2.0.3",
                           "versions":  [
+                                           {
+                                               "version":  "2.0.3",
+                                               "url":  "firmware/crosspoint-e39p1/crosspoint-e39p1-v2.0.3.fwpack",
+                                               "size":  5047317,
+                                               "sha256":  "e9c48eb273f8ac661462af33542befa9cb16ad98bb9736ef40f2c027cf0a7e1b",
+                                               "builtAt":  "2026-12-06T04:40:45Z",
+                                               "changelog":  "-DryRun$log",
+                                               "minFlasher":  "1.2.0",
+                                               "flash":  {
+                                                             "mode":  "dio",
+                                                             "freq":  "80m",
+                                                             "size":  "16MB"
+                                                         },
+                                               "files":  [
+                                                             {
+                                                                 "offset":  "0x000000",
+                                                                 "path":  "bootloader.bin",
+                                                                 "size":  18720,
+                                                                 "role":  "bootloader"
+                                                             },
+                                                             {
+                                                                 "offset":  "0x008000",
+                                                                 "path":  "partitions.bin",
+                                                                 "size":  3072,
+                                                                 "role":  "partition"
+                                                             },
+                                                             {
+                                                                 "offset":  "0x010000",
+                                                                 "path":  "firmware.bin",
+                                                                 "size":  8059488,
+                                                                 "role":  "app"
+                                                             }
+                                                         ]
+                                           },
                                            {
                                                "version":  "2.0.2",
                                                "url":  "firmware/crosspoint-e39p1/crosspoint-e39p1-v2.0.2.fwpack",
@@ -721,40 +755,6 @@
                                                                  "offset":  "0x010000",
                                                                  "path":  "firmware.bin",
                                                                  "size":  7956944,
-                                                                 "role":  "app"
-                                                             }
-                                                         ]
-                                           },
-                                           {
-                                               "version":  "2.0.0",
-                                               "url":  "firmware/crosspoint-e39p1/crosspoint-e39p1-v2.0.0.fwpack",
-                                               "size":  4976892,
-                                               "sha256":  "3828a2764fe4d24f2aea8b4d68915be92151225eea01a296156f4f7da6efa90d",
-                                               "builtAt":  "2026-12-03T02:57:57Z",
-                                               "changelog":  "⚠️ 全新界面（MaoDie 主题）⚠️\n1. 全机字体换成霞鹜文楷，中文不再有系统黑体；\n2. 首页重排：品牌条、此刻阅读卡、七日阅读柱、五个入口磁贴；\n3. 设置 / 书库 / 阅读档案 / 阅读控制台 / 章节目录 五页按图纸重绘，设置页翻动改成快刷，不再整屏闪；\n4. 正文字号 10–20 pt 六档可调，阅读页有页码、进度和阅读时长统计。\n\n⚠️ 仅适用于 e39p1（ESP32-S3 / 16MB Flash / 768×552 黑白墨水屏 / UC8279）⚠️\n包体较大（约 4.8 MB），刷写约需 2–4 分钟。刷机前请务必先用本工具的「固件备份」把原厂整片 Flash 备份下来——本版不提供官方回退包。",
-                                               "minFlasher":  "1.2.0",
-                                               "flash":  {
-                                                             "mode":  "dio",
-                                                             "freq":  "80m",
-                                                             "size":  "16MB"
-                                                         },
-                                               "files":  [
-                                                             {
-                                                                 "offset":  "0x000000",
-                                                                 "path":  "bootloader.bin",
-                                                                 "size":  18720,
-                                                                 "role":  "bootloader"
-                                                             },
-                                                             {
-                                                                 "offset":  "0x008000",
-                                                                 "path":  "partitions.bin",
-                                                                 "size":  3072,
-                                                                 "role":  "partition"
-                                                             },
-                                                             {
-                                                                 "offset":  "0x010000",
-                                                                 "path":  "firmware.bin",
-                                                                 "size":  7956352,
                                                                  "role":  "app"
                                                              }
                                                          ]
