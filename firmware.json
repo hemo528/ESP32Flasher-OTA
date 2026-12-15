@@ -1,6 +1,6 @@
 {
     "schema":  "fwstore/1",
-    "generatedAt":  "2026-12-06T04:41:25Z",
+    "generatedAt":  "2026-12-15T10:04:57Z",
     "homepage":  "https://github.com/hemo528/ESP32Flasher-OTA",
     "mirrors":  [
                     "https://raw.githubusercontent.com/hemo528/ESP32Flasher-OTA/main/",
@@ -755,6 +755,56 @@
                                                                  "offset":  "0x010000",
                                                                  "path":  "firmware.bin",
                                                                  "size":  7956944,
+                                                                 "role":  "app"
+                                                             }
+                                                         ]
+                                           }
+                                       ]
+                      },
+                      {
+                          "id":  "cyber-aquarium-c3",
+                          "name":  "ESP32-C3 SuperMini · 1.54 寸 IPS 赛博鱼缸",
+                          "tag":  "桌面屏",
+                          "chip":  "esp32c3",
+                          "desc":  "ESP32-C3 SuperMini + 1.54 寸 IPS（ST7789 240×240）赛博鱼缸：黑底海底 · 3 套场景 · BOOT 键切换。接线：VCC→3V3 GND→GND SCL→GPIO6 SDA→GPIO7 CS→GPIO10 DC→GPIO4 RES→GPIO5 BLK→GPIO3",
+                          "latest":  "1.0.0",
+                          "versions":  [
+                                           {
+                                               "version":  "1.0.0",
+                                               "url":  "firmware/cyber-aquarium-c3/cyber-aquarium-c3-v1.0.0.fwpack",
+                                               "size":  179798,
+                                               "sha256":  "67601aedbb813e74f14bdd5a66a08dc9b665993a3192543caa7e5d854b5b7ff1",
+                                               "builtAt":  "2026-12-15T10:04:26Z",
+                                               "changelog":  "接线（屏幕 8 针转接板 → ESP32-C3 SuperMini）：\nVCC→3V3  GND→GND  SCL→GPIO6  SDA→GPIO7\nCS→GPIO10  DC→GPIO4  RES→GPIO5  BLK→GPIO3\nBOOT 键（GPIO9）短按切场景、长按 1.2 秒开关 HUD；GPIO8 是心跳灯。\n\n赛博鱼缸 1.0.0：ESP32-C3 + 1.54 寸 ST7789（240×240）实时渲染，零第三方库。\n纯黑海底，7 条像素鱼、水草、岩石、气泡、微光；REEF / ABYSS / NEON 三套场景，默认无 HUD。",
+                                               "minFlasher":  "1.2.0",
+                                               "flash":  {
+                                                             "mode":  "dio",
+                                                             "freq":  "80m",
+                                                             "size":  "4MB"
+                                                         },
+                                               "files":  [
+                                                             {
+                                                                 "offset":  "0x000000",
+                                                                 "path":  "bootloader.bin",
+                                                                 "size":  18688,
+                                                                 "role":  "bootloader"
+                                                             },
+                                                             {
+                                                                 "offset":  "0x008000",
+                                                                 "path":  "partitions.bin",
+                                                                 "size":  3072,
+                                                                 "role":  "partition"
+                                                             },
+                                                             {
+                                                                 "offset":  "0x00E000",
+                                                                 "path":  "boot_app0.bin",
+                                                                 "size":  8192,
+                                                                 "role":  "data"
+                                                             },
+                                                             {
+                                                                 "offset":  "0x010000",
+                                                                 "path":  "firmware.bin",
+                                                                 "size":  299168,
                                                                  "role":  "app"
                                                              }
                                                          ]
