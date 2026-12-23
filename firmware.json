@@ -1,6 +1,6 @@
 {
     "schema": "fwstore/1",
-    "generatedAt": "2026-12-19T17:05:56Z",
+    "generatedAt": "2026-12-23T08:39:18Z",
     "homepage": "https://github.com/hemo528/ESP32Flasher-OTA",
     "mirrors": [
         "https://raw.githubusercontent.com/hemo528/ESP32Flasher-OTA/main/",
@@ -813,8 +813,16 @@
         }
     ],
     "tool": {
-        "latest": "1.4.5",
+        "latest": "1.4.6",
         "versions": [
+            {
+                "version": "1.4.6",
+                "url": "tool/FirmwareFlasher-1.4.6.exe",
+                "size": 21459762,
+                "sha256": "166a6626cdf9402b00cb44ad6b9a89f9e82991a0f8ef1700b2d7982b02d7ce3c",
+                "builtAt": "2026-12-23T08:39:18Z",
+                "changelog": "ESP32-C3 兼容修复：stub 启动失败时自动回退旧版 stub → ROM（探测/刷写/备份/恢复全链路），修复 esptool 全局状态污染，ROM 完全擦除改 erase-region；界面与日志标注兼容模式"
+            },
             {
                 "version": "1.4.5",
                 "url": "tool/FirmwareFlasher-1.4.5.exe",
@@ -822,14 +830,6 @@
                 "sha256": "6691c5d5f16e7fd1d8d11920bb2029ec50618374477b757aa34a0f03c39e2700",
                 "builtAt": "2026-12-19T17:05:56Z",
                 "changelog": "首页改版：固件库改为双列卡片，设备信息紧凑显示、探测后不再挤压固件库；固件商店改版：新增按芯片筛选（ESP32-S3 / ESP32-C3 / ESP8266），双列卡片 + 右侧详情面板"
-            },
-            {
-                "version": "1.4.4",
-                "url": "tool/FirmwareFlasher-1.4.4.exe",
-                "size": 21449805,
-                "sha256": "5921c4f6affffd62a488189531aaede9831dd6e24511197c03a96f2092480768",
-                "builtAt": "2026-11-29T14:30:44Z",
-                "changelog": "窗口可自由缩放：仍以默认大小打开，拖任意边或角即可调整（最小 980x660，最大不超出屏幕工作区）；顺带清理商店配图遗留代码。"
             }
         ]
     }
