@@ -1,6 +1,6 @@
 {
     "schema":  "fwstore/1",
-    "generatedAt":  "2026-12-24T10:29:50Z",
+    "generatedAt":  "2026-12-25T04:40:35Z",
     "homepage":  "https://github.com/hemo528/ESP32Flasher-OTA",
     "mirrors":  [
                     "https://raw.githubusercontent.com/hemo528/ESP32Flasher-OTA/main/",
@@ -856,6 +856,50 @@
                                                                  "path":  "gifs.bin",
                                                                  "size":  2750255,
                                                                  "role":  "data"
+                                                             }
+                                                         ]
+                                           }
+                                       ]
+                      },
+                      {
+                          "id":  "skyclock-c3",
+                          "name":  "ESP32-C3 SuperMini · 1.54 寸 IPS SkyClock 双页天气时钟",
+                          "tag":  "桌面屏",
+                          "chip":  "esp32c3",
+                          "desc":  "ESP32-C3 SuperMini + 1.54 寸 IPS（ST7789，240×240）双页天气时钟：全黑底、中文界面、时间与实时天气双页、动态天气、BOOT 短按切页、长按配网。接线（屏幕 8 针转接板 → SuperMini）：VCC→3V3、GND→GND、SCL/SCLK→GPIO6、SDA/MOSI→GPIO7、CS→GPIO10、DC→GPIO4、RES/RST→GPIO5、BLK/BL→GPIO3",
+                          "latest":  "1.0.0",
+                          "versions":  [
+                                           {
+                                               "version":  "1.0.0",
+                                               "url":  "firmware/skyclock-c3/skyclock-c3-v1.0.0.fwpack",
+                                               "size":  1044626,
+                                               "sha256":  "998ad69e912c5f1fff8b7a93cac89dc8c888b09eac8f1285bb8a309cfc2a809c",
+                                               "builtAt":  "2026-12-25T04:39:51Z",
+                                               "changelog":  "接线（屏幕 8 针转接板 → ESP32-C3 SuperMini）：\nVCC→3V3  GND→GND  SCL/SCLK→GPIO6  SDA/MOSI→GPIO7\nCS→GPIO10  DC→GPIO4  RES/RST→GPIO5  BLK/BL→GPIO3\n屏幕用 3.3 V 供电；板载 BOOT 键（GPIO9，低有效）是唯一按键，无需外接按键。\n\nSkyClock v1.0.0：ESP32-C3 SuperMini + 1.54 寸 ST7789（240×240）双页天气时钟。\n• 时间 / 天气双页：黑底中文界面，BOOT 短按平滑切页，长按约 1.2 秒进入配网。\n• 联网后自动 SNTP 校时；通过 Open-Meteo 显示当前天气、体感温度、湿度、风速与风向，支持 8 类天气及昼夜动态图标。\n• 配网热点 SkyClock-Setup（WPA2，密码 skyclock）；浏览器打开 http://192.168.4.1/ 选择 Wi-Fi、内置城市或自定义城市，保存后重启生效。\n• 仅支持 2.4 GHz Wi-Fi；无配置首次启动会自动进入配网。正常页面约 60 fps；字体、图标与动画素材均已内置，无需额外文件。",
+                                               "minFlasher":  "1.2.0",
+                                               "flash":  {
+                                                             "mode":  "dio",
+                                                             "freq":  "80m",
+                                                             "size":  "4MB"
+                                                         },
+                                               "files":  [
+                                                             {
+                                                                 "offset":  "0x000000",
+                                                                 "path":  "bootloader.bin",
+                                                                 "size":  19920,
+                                                                 "role":  "bootloader"
+                                                             },
+                                                             {
+                                                                 "offset":  "0x008000",
+                                                                 "path":  "partition-table.bin",
+                                                                 "size":  3072,
+                                                                 "role":  "partition"
+                                                             },
+                                                             {
+                                                                 "offset":  "0x010000",
+                                                                 "path":  "skyclock.bin",
+                                                                 "size":  1750864,
+                                                                 "role":  "app"
                                                              }
                                                          ]
                                            }
