@@ -39,8 +39,9 @@ raw / jsDelivr 缓存约 5 分钟：刚发布新版本时，工具检查更新�
 | 4.2 寸墨水屏 · 驱动芯片探测 | `epd-probe42` | 1.0.1 | 墨水屏 | 143.4 KB | 驱动芯片探测工具：一次跑 SSD1683 / SSD1619A / UC8176 / IL0398 四个候选，每页印着自己名字 + 测 BUSY 时序，结果页留在屏上；画面正确是铁证、时长是旁证 |
 | ESP32-C3 SuperMini · 1.54 寸 IPS 赛博鱼缸 | `cyber-aquarium-c3` | 1.0.0 | 桌面屏 | 175.6 KB | ESP32-C3 + 1.54 寸 IPS（ST7789，240×240）黑底海底实时渲染：7 条像素鱼、水草、岩石、气泡，REEF / ABYSS / NEON 三套场景，BOOT 短按切场景、长按 1.2 秒开关 HUD。**接线（屏幕 8 针转接板 → SuperMini）：VCC→3V3、GND→GND、SCL→GPIO6、SDA→GPIO7、CS→GPIO10、DC→GPIO4、RES→GPIO5、BLK→GPIO3** |
 | ESP32-C3 SuperMini · 1.54 寸 IPS 赛博鱼缸-海绵宝宝 | `cyber-aquarium-gif-c3` | 1.3.1 | 桌面屏 | 2.64 MB | 赛博鱼缸-海绵宝宝：主画面 256 色 120 帧（6.00 秒循环，海绵宝宝与派大星）；按 BOOT 键（GPIO9，25 ms 消抖）触发 256 色 48 帧喂食动画（2.40 秒），播完从主画面第 0 帧重新开始；默认屏幕旋转 180°、板载 LED 心跳关闭。**接线（屏幕 8 针转接板 → SuperMini）：VCC→3V3、GND→GND、SCL→GPIO6、SDA→GPIO7、CS→GPIO10、DC→GPIO4、RES→GPIO5、BLK→GPIO3** |
+| ESP32-C3 SuperMini · 1.54 寸 IPS SkyClock 双页天气时钟 | `skyclock-c3` | 1.0.0 | 桌面屏 | 1.00 MB | ESP32-C3 + 1.54 寸 IPS（ST7789，240×240）双页天气时钟：时间 / 天气双页、全黑底中文界面、8 类天气及昼夜动态图标、BOOT 短按切页、长按配网。**接线（屏幕 8 针转接板 → SuperMini）：VCC→3V3、GND→GND、SCL/SCLK→GPIO6、SDA/MOSI→GPIO7、CS→GPIO10、DC→GPIO4、RES/RST→GPIO5、BLK/BL→GPIO3** |
 
-> 上表与 `firmware.json` 保持一致，最新状态以索引为准（共 12 个固件、21 个版本，合计约 36.2 MB）。
+> 上表与 `firmware.json` 保持一致，最新状态以索引为准（共 13 个固件、22 个版本，合计约 37.1 MB）。
 > **所有固件包均不含任何用户凭据**（WiFi 名称/密码、API Key、AK/SK 等）；旧版 `desktop-info` v1.0.0 因内含个人配置已于 2026-11-10 下架删除，SSH 终端与旧版桌面信息屏（`desktop-info`）于 2026-11-12 一并下架；三色面板自检（`eink-42c`）、黑白面板自检（`eink-42bw`）已下架，索引现保留 4.2 寸系列 6 个固件（含驱动芯片探测工具与惠明鑫 M3 移植版）、2.13 寸系列 1 个固件、RLCD 系列 2 个固件。
 > 墨水屏正式产品固件（ESP-IDF 版）已按同样流程上架（2.13 寸系列 `eink-213-info` v1.0.1），包结构不变。
 
@@ -241,7 +242,7 @@ git add -A; git commit -m "ci: 启用 validate 工作流"; git push
 ## 免责声明
 
 - 本仓库固件为**个人开发**，仅供**个人学习**与**自有设备刷写**使用；商用或二次分发请联系作者获得许可。
-- 刷机有风险：操作不当可能导致设备无法启动。请确认固件 `chip` 与目标设备一致（本仓库当前均为 `esp32s3`），并自行承担刷写风险；作者不承担设备损坏责任。
+- 刷机有风险：操作不当可能导致设备无法启动。刷写前请确认固件 `chip` 与目标设备一致（商店包含 ESP32-S3 与 ESP32-C3 固件），并自行承担刷写风险；作者不承担设备损坏责任。
 - 固件包由本仓库索引与 SHA-256 保证完整性，请只从上方几个镜像地址下载。
 
 ## License
